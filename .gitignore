@@ -3,3 +3,7 @@ bin/
 *.sh
 point.cpp
 sequences.txt
+
+bin/
+obj/
+hospital_data.xml
