@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - WebLabs</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cloudflare.com" />
+    <link rel="stylesheet" href="https://fontawesome.com" />
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body>
@@ -14,33 +14,13 @@
             <nav class="navbar navbar-expand-md navbar-dark bg-dark">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">WebLabs</a>
                 <div class="navbar-nav">
-                    <a class="nav-item nav-link active" asp-controller="Home" asp-action="Index">Lab 2</a>
-                    <a class="nav-item nav-link" asp-controller="Product" asp-action="Index">Каталог</a>
-                    <a class="nav-item nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
+                    @await Component.InvokeAsync("Menu")
                 </div>
-
-                <a asp-controller="Cart" asp-action="Index" class="navbar-text ms-auto">
-                    00,0 руб <i class="fas fa-shopping-cart nav-color"></i> (0)
-                </a>
-
-                <div class="dropdown ms-4 nav-color">
-                    <div class="dropdown-toggle" id="dropdownMenuButton"
-                         data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <img src="~/Images/avatar.jpg" width="30" alt="User" class="rounded" />
-                    </div>
-                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        <div class="dropdown-item-text">
-                            <img src="~/Images/avatar.jpg" width="50" alt="User" class="rounded" />
-                            user@mail.ru
-                        </div>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" asp-controller="Product" asp-action="UserProducts">Мои товары</a>
-                        Log off</a>
-                    </div>
-                </div>
+                <partial name="_UserPartial" />
             </nav>
         </div>
     </header>
+
 
     <main class="container mt-3 mb-5 pb-4">
         @RenderBody()
